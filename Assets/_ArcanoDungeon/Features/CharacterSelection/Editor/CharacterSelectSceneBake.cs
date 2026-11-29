@@ -136,15 +136,6 @@ public static class CharacterSelectSceneBake
         Object.DestroyImmediate(glow.GetComponent<Collider>());
         ApplyUnlit(glow.GetComponent<Renderer>(), new Color(0.22f, 0.1f, 0.38f, 0.06f), true);
 
-        var mist = GameObject.CreatePrimitive(PrimitiveType.Quad);
-        mist.name = "GroundMist";
-        mist.transform.SetParent(lineup, false);
-        mist.transform.localPosition = new Vector3(0f, 0.08f, 0.2f);
-        mist.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-        mist.transform.localScale = new Vector3(5.5f, 5.5f, 1f);
-        Object.DestroyImmediate(mist.GetComponent<Collider>());
-        ApplyUnlit(mist.GetComponent<Renderer>(), new Color(0.12f, 0.08f, 0.18f, 0.04f), true);
-
         var backdrop = GameObject.CreatePrimitive(PrimitiveType.Quad);
         backdrop.name = "Backdrop";
         backdrop.transform.SetParent(lineup, false);
@@ -878,7 +869,7 @@ public static class CharacterSelectSceneBake
 
     static void BuildDetail(Transform ui)
     {
-        var panel = CreatePanel(ui, "DetailPanel", new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-48f, 85f), new Vector2(430f, 470f));
+        var panel = CreatePanel(ui, "DetailPanel", new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-48f, 85f), new Vector2(430f, 520f));
         panel.GetComponent<Image>().color = PanelBorder;
 
         var fill = CreateImage(panel.transform, "Fill", null, PanelFill);
@@ -893,17 +884,16 @@ public static class CharacterSelectSceneBake
         var star = CreateImage(panel.transform, "Star", SpriteDiamond(), Gold);
         Stretch(star, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-36f, -42f), new Vector2(34f, 34f));
 
-        var desc = CreateText(panel.transform, "Description", HeroRoster.All[0].Summary, 20, FontStyle.Normal, Ink, TextAnchor.UpperLeft);
-        var descRt = desc.GetComponent<RectTransform>();
+        var desc = CreateText(panel.transform, "Description", HeroRoster.All[0].Description, 17, FontStyle.Normal, Ink, TextAnchor.UpperLeft);
         desc.horizontalOverflow = HorizontalWrapMode.Wrap;
         desc.verticalOverflow = VerticalWrapMode.Overflow;
-        Stretch(desc, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(28f, -118f), new Vector2(-28f, -110f));
+        Stretch(desc, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(28f, -260f), new Vector2(-28f, -86f));
 
         string[] stats = { "Salud", "Ataque", "Defensa", "Velocidad" };
         int[] values = { 10, 6, 10, 4 };
         for (var i = 0; i < stats.Length; i++)
         {
-            var top = 250f + i * 48f;
+            var top = 286f + i * 48f;
             var row = CreatePanel(panel.transform, "Stat_" + stats[i], new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -top), new Vector2(374f, 40f));
             row.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0f);
 

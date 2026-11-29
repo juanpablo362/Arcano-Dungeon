@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: shield_crystal
   displayName: Cristal de Escudo
-  description: Recarga escudo + velocidad.
+  description: "Recarga el escudo y aumenta la velocidad durante 3 s."
   type: 2
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

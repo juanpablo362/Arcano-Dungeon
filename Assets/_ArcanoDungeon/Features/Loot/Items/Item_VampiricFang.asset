@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: vampiric_fang
   displayName: "Colmillo Vamp\xEDrico"
-  description: '15% al matar: +5 vida o +10 escudo.'
+  description: "Al matar, 15% de probabilidad de recuperar 5 de vida o 10 de escudo."
   type: 0
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

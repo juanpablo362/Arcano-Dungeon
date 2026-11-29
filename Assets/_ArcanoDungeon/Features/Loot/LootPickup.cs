@@ -91,7 +91,7 @@ namespace ArcanoDungeon.Features.Loot
 
             float distance = Vector3.Distance(transform.position, cachedPlayer.position);
             if (distance < interactRange)
-                InteractionPromptUI.RequestPrompt(GetPrompt(), distance);
+                InteractionPromptUI.RequestPrompt(GetPrompt(), distance, GetDescription());
         }
 
         public void Collect(GameObject playerObj)
@@ -114,6 +114,20 @@ namespace ArcanoDungeon.Features.Loot
         void UpdatePrompt()
         {
             // prompt se consulta en GetPrompt
+        }
+
+        string GetDescription()
+        {
+            return kind switch
+            {
+                LootItemKind.Heal => "Recupera 30 puntos de vida.",
+                LootItemKind.MaxHealth => "Aumenta la vida máxima en 20.",
+                LootItemKind.Speed => "Aumenta la velocidad de movimiento.",
+                LootItemKind.Strength => "Aumenta el daño de tus ataques.",
+                LootItemKind.Reach => "Aumenta el alcance de tu arma.",
+                LootItemKind.Stamina => "Aumenta la estamina máxima en 20.",
+                _ => null,
+            };
         }
 
         string GetPrompt()

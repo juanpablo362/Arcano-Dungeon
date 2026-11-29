@@ -33,14 +33,20 @@ namespace ArcanoDungeon.Features.HUD
 
         static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (FindAnyObjectByType<PowerupTrayUI>(FindObjectsInactive.Include) == null)
-                CreateRuntime();
+            if (scene.name == "MainMenu" || scene.name == "CharacterSelection")
+                return;
+
+            foreach (var tray in FindObjectsByType<PowerupTrayUI>(FindObjectsInactive.Include))
+                if (tray.gameObject.scene == scene)
+                    return;
+
+            CreateRuntime(scene);
         }
 
-        static void CreateRuntime()
+        static void CreateRuntime(Scene scene)
         {
             var canvasGo = new GameObject("PowerupTrayCanvas");
-            DontDestroyOnLoad(canvasGo);
+            SceneManager.MoveGameObjectToScene(canvasGo, scene);
             var canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 40;
@@ -82,7 +88,7 @@ namespace ArcanoDungeon.Features.HUD
             var inventory = FindInventory();
             var weapon = FindWeapon();
 
-            if (inventory != boundInventory || weapon != boundWeapon)
+            if (!ReferenceEquals(inventory, boundInventory) || !ReferenceEquals(weapon, boundWeapon))
             {
                 Unbind();
                 boundInventory = inventory;

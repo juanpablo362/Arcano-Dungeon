@@ -10,6 +10,10 @@ namespace ArcanoDungeon.Features.Assassin
     [DefaultExecutionOrder(80)]
     public sealed class AssassinAbilities : MonoBehaviour
     {
+        static readonly int DashState = Animator.StringToHash("Base Layer.Dash");
+        static readonly int IdleState = Animator.StringToHash("Base Layer.Idle");
+        static readonly int CrouchIdleState = Animator.StringToHash("Base Layer.CrouchIdle");
+
         [SerializeField] PoisonKnifeProjectile knifePrefab;
         [SerializeField] Transform throwingHand;
         [SerializeField] ParticleSystem shadowPrefab;
@@ -64,6 +68,33 @@ namespace ArcanoDungeon.Features.Assassin
             if (PauseMenuController.IsOpen || !CameraFollow.IsCursorLocked) return;
             bool pressed = input != null ? input.SecondaryPressed : Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
             if (pressed) TryThrowAt(ResolveAimPoint());
+        }
+
+        void OnEnable()
+        {
+            if (motor == null)
+                return;
+            motor.OnDashStarted += PlayDash;
+            motor.OnDashEnded += EndDash;
+        }
+
+        void PlayDash(Vector3 direction)
+        {
+            if (animator == null || !animator.isActiveAndEnabled || !animator.HasState(0, DashState))
+                return;
+
+            transform.rotation = Quaternion.LookRotation(direction);
+            animator.CrossFadeInFixedTime(DashState, 0.035f, 0, 0.2f);
+        }
+
+        void EndDash()
+        {
+            if (animator == null || !animator.isActiveAndEnabled || !animator.HasState(0, DashState))
+                return;
+
+            var state = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
+            if (state.fullPathHash == DashState)
+                animator.CrossFadeInFixedTime(IsHidden ? CrouchIdleState : IdleState, 0.08f, 0);
         }
 
         Vector3 ResolveAimPoint()
@@ -141,6 +172,16 @@ namespace ArcanoDungeon.Features.Assassin
             }
         }
 
-        void OnDisable() { if (shadowVisible) SetShadow(false); }
+        void OnDisable()
+        {
+            if (motor != null)
+            {
+                motor.OnDashStarted -= PlayDash;
+                motor.OnDashEnded -= EndDash;
+                EndDash();
+            }
+            if (shadowVisible)
+                SetShadow(false);
+        }
     }
 }

@@ -55,7 +55,7 @@ namespace ArcanoDungeon.Features.Player.Motor
             dashCooldownReduce += seconds;
         }
 
-        public event Action OnDashStarted;
+        public event Action<Vector3> OnDashStarted;
         public event Action OnDashEnded;
 
         void Awake()
@@ -83,6 +83,7 @@ namespace ArcanoDungeon.Features.Player.Motor
                 StopCoroutine(dashRoutine);
                 dashRoutine = null;
                 isDashing = false;
+                OnDashEnded?.Invoke();
             }
         }
 
@@ -190,7 +191,7 @@ namespace ArcanoDungeon.Features.Player.Motor
         IEnumerator DashRoutine(Vector3 direction)
         {
             isDashing = true;
-            OnDashStarted?.Invoke();
+            OnDashStarted?.Invoke(direction);
 
             float elapsed = 0f;
             float speed = dashDistance / Mathf.Max(0.01f, dashDuration);

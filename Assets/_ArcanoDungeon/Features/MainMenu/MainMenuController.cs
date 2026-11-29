@@ -43,7 +43,7 @@ public class MainMenuController : MonoBehaviour
         if (spellVoice != null)
             StartCoroutine(PlaySpellLater());
 
-        EnsureHelpButton();
+        EnsureMenuButtons();
         StartCoroutine(ClearButtonSelection());
     }
 
@@ -58,7 +58,7 @@ public class MainMenuController : MonoBehaviour
             guide.Hide();
     }
 
-    void EnsureHelpButton()
+    void EnsureMenuButtons()
     {
         var panel = GameObject.Find("MenuPanel");
         if (panel == null)
@@ -66,9 +66,6 @@ public class MainMenuController : MonoBehaviour
         menuPanel = panel;
 
         var canvas = panel.GetComponentInParent<Canvas>();
-        if (canvas != null)
-            guide = ControlsGuide.Ensure(canvas.transform);
-
         var options = panel.transform.Find("Options");
         if (options == null)
             return;
@@ -77,28 +74,39 @@ public class MainMenuController : MonoBehaviour
         {
             optionsButton.interactable = true;
             optionsButton.onClick.AddListener(() => OpenOptions(canvas));
+            AddMenuButton(options, "Help", "AYUDA", () =>
+            {
+                if (guide == null)
+                    guide = ControlsGuide.Ensure(canvas.transform);
+                guide.Show();
+            });
         }
 
-        if (panel.transform.Find("Help") != null)
+        AddMenuButton(options, "Quit", "SALIR AL ESCRITORIO", QuitGame);
+    }
+
+    void AddMenuButton(Transform template, string name, string caption, UnityEngine.Events.UnityAction action)
+    {
+        if (menuPanel.transform.Find(name) != null)
             return;
 
-        var clone = Instantiate(options.gameObject, panel.transform);
-        clone.name = "Help";
+        var clone = Instantiate(template.gameObject, menuPanel.transform);
+        clone.name = name;
         var label = clone.transform.Find("Label");
         var text = label != null ? label.GetComponent<Text>() : clone.GetComponentInChildren<Text>();
         if (text != null)
-            text.text = "AYUDA";
+            text.text = caption;
 
         var button = clone.GetComponent<Button>();
         if (button != null)
         {
             button.interactable = true;
             button.onClick = new Button.ButtonClickedEvent();
-            button.onClick.AddListener(ShowHelp);
+            button.onClick.AddListener(action);
         }
 
-        var rt = panel.GetComponent<RectTransform>();
-        rt.sizeDelta = new Vector2(rt.sizeDelta.x, rt.sizeDelta.y + 70f);
+        var rt = menuPanel.GetComponent<RectTransform>();
+        rt.sizeDelta += Vector2.up * 78f;
     }
 
     void OpenOptions(Canvas canvas)
@@ -116,12 +124,6 @@ public class MainMenuController : MonoBehaviour
         menuPanel.SetActive(true);
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(optionsButton.gameObject);
-    }
-
-    void ShowHelp()
-    {
-        if (guide != null)
-            guide.Show();
     }
 
     IEnumerator ClearButtonSelection()

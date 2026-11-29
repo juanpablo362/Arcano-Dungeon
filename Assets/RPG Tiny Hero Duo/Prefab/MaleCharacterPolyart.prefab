@@ -1747,7 +1747,7 @@ MonoBehaviour:
   characterController: {fileID: 3756132365130405504}
   attackStyle: 0
   fallbackWeaponLength: 1.7
-  reachMultiplier: 2.45
+  reachMultiplier: 3
   arcAngle: 110
   crossFadeDuration: 0.08
   damagePerStep: 280000002e00000040000000

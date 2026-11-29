@@ -333,7 +333,6 @@ public static class SetupEclipseCastle
     static EclipseSealCrystal Beacon(RoomController room, Vector3 position, string name)
     {
         var root = new GameObject(name); root.transform.SetParent(room.transform); root.transform.position = position;
-        Block("SigilPedestal", root.transform, position + Vector3.up * 0.3f, new Vector3(1.6f, 0.6f, 1.6f), gold, true);
         var model = Load<GameObject>("Assets/_ArcanoDungeon/Art/Environments/Castle/Corazon_Arcano.fbx");
         var gem = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform);
         gem.name = "EclipseCrystal";
@@ -359,9 +358,8 @@ public static class SetupEclipseCastle
         var collider = seal.GetComponent<BoxCollider>();
         Undo.RecordObject(collider, "Size crystal hitbox");
         var scale = crystal.transform.lossyScale;
-        // Use an even hitbox so the floating crystal can rotate freely above its pedestal.
+        // Use an even hitbox so the floating crystal can rotate freely.
         collider.size = new Vector3(1.25f / Mathf.Abs(scale.x), 1.25f / Mathf.Abs(scale.y), 1.25f / Mathf.Abs(scale.z));
-        collider.enabled = false;
         return seal;
     }
 
@@ -591,7 +589,64 @@ public static class SetupEclipseCastle
         Fit(go, width, height); go.transform.position += position;
         foreach (var renderer in go.GetComponentsInChildren<Renderer>(true))
             renderer.sharedMaterials = renderer.sharedMaterials.Select(_ => material).ToArray();
+        AddPropCollision(go);
         return go;
+    }
+
+    public static bool AddPropCollision(GameObject prop)
+    {
+        switch (prop.name)
+        {
+            case "pillar_decorated":
+            case "column":
+            case "barrel_small_stack":
+            case "barrel_large_decorated":
+            case "wall_shelves":
+            case "table_long_decorated_A":
+            case "chair":
+            case "Trono del Regente":
+            case "torch_lit":
+            case "banner_shield_red":
+                break;
+            default:
+                return false;
+        }
+
+        if (prop.GetComponentsInChildren<Collider>().Any(collider => collider.enabled && !collider.isTrigger))
+            return false;
+
+        Bounds bounds = default;
+        bool hasBounds = false;
+        foreach (var filter in prop.GetComponentsInChildren<MeshFilter>())
+        {
+            if (filter.sharedMesh == null)
+                continue;
+
+            var meshBounds = filter.sharedMesh.bounds;
+            var toProp = prop.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix;
+            for (int corner = 0; corner < 8; corner++)
+            {
+                var point = toProp.MultiplyPoint3x4(new Vector3(
+                    (corner & 1) == 0 ? meshBounds.min.x : meshBounds.max.x,
+                    (corner & 2) == 0 ? meshBounds.min.y : meshBounds.max.y,
+                    (corner & 4) == 0 ? meshBounds.min.z : meshBounds.max.z));
+                if (hasBounds)
+                    bounds.Encapsulate(point);
+                else
+                {
+                    bounds = new Bounds(point, Vector3.zero);
+                    hasBounds = true;
+                }
+            }
+        }
+
+        if (!hasBounds || bounds.size.x <= 0f || bounds.size.y <= 0f || bounds.size.z <= 0f)
+            return false;
+
+        var box = Undo.AddComponent<BoxCollider>(prop);
+        box.center = bounds.center;
+        box.size = bounds.size;
+        return true;
     }
 
     static void Fit(GameObject go, float width, float height)

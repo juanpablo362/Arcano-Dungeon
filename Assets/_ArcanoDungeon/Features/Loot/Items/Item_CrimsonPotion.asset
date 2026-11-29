@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: crimson_potion
   displayName: "Poci\xF3n Carmes\xED"
-  description: +30 vida.
+  description: "Recupera 30 puntos de vida."
   type: 2
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

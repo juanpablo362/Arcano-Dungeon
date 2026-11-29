@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: chain_lightning
   displayName: Anillo de Rayos
-  description: Cada 4 hits libera rayo en cadena.
+  description: "Cada 4 golpes lanza un rayo que salta entre enemigos."
   type: 0
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

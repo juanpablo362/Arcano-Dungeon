@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Menú de pausa in-game (Esc o Enter): Continuar / Salir del juego.
+/// Menú de pausa in-game (Esc o Enter).
 /// </summary>
 public class PauseMenuController : MonoBehaviour
 {
@@ -15,9 +15,10 @@ public class PauseMenuController : MonoBehaviour
 
     static readonly Color Gold = new Color(0.93f, 0.78f, 0.32f);
     static readonly Color Panel = new Color(0.05f, 0.06f, 0.1f, 0.92f);
-    static readonly Color Ink = new Color(0.94f, 0.91f, 0.82f);
-
     GameObject root;
+    GameObject panel;
+    MainMenuOptions settings;
+    UnityEngine.UI.Button optionsButton;
     ControlsGuide guide;
     bool built;
     int lastToggleFrame = -1;
@@ -49,6 +50,9 @@ public class PauseMenuController : MonoBehaviour
             return;
 
         var keyboard = Keyboard.current;
+        if (settings != null && settings.gameObject.activeSelf && !keyboard.escapeKey.wasPressedThisFrame)
+            return;
+
         if (!keyboard.escapeKey.wasPressedThisFrame
             && !keyboard.enterKey.wasPressedThisFrame
             && !keyboard.numpadEnterKey.wasPressedThisFrame)
@@ -63,6 +67,12 @@ public class PauseMenuController : MonoBehaviour
         if (Time.frameCount == lastToggleFrame)
             return;
         lastToggleFrame = Time.frameCount;
+
+        if (settings != null && settings.gameObject.activeSelf)
+        {
+            CloseOptions();
+            return;
+        }
 
         if (guide != null && guide.IsShown)
         {
@@ -100,6 +110,8 @@ public class PauseMenuController : MonoBehaviour
         IsOpen = false;
         if (guide != null)
             guide.Hide();
+        if (settings != null && settings.gameObject.activeSelf)
+            CloseOptions();
         if (root != null)
             root.SetActive(false);
         Time.timeScale = 1f;
@@ -140,36 +152,55 @@ public class PauseMenuController : MonoBehaviour
         StretchFull(root.GetComponent<RectTransform>());
         root.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.62f);
 
-        var panel = CreatePanel(root.transform, "Panel", new Vector2(420f, 360f));
+        panel = CreatePanel(root.transform, "Panel", new Vector2(420f, 410f));
         panel.GetComponent<Image>().color = Panel;
 
-        var border = CreatePanel(panel.transform, "Border", new Vector2(420f, 360f));
+        var border = CreatePanel(panel.transform, "Border", new Vector2(420f, 410f));
         border.GetComponent<Image>().color = Gold;
         StretchFull(border.GetComponent<RectTransform>());
         border.transform.SetAsFirstSibling();
-        var fill = CreatePanel(panel.transform, "Fill", new Vector2(408f, 348f));
+        var fill = CreatePanel(panel.transform, "Fill", new Vector2(408f, 398f));
         fill.GetComponent<Image>().color = Panel;
 
         var title = CreateText(panel.transform, "Title", "PAUSA", 36, FontStyle.Bold, Gold, TextAnchor.MiddleCenter);
         var titleRt = title.rectTransform;
-        titleRt.anchorMin = new Vector2(0.5f, 1f);
-        titleRt.anchorMax = new Vector2(0.5f, 1f);
+        titleRt.anchorMin = new Vector2(0f, 1f);
+        titleRt.anchorMax = new Vector2(1f, 1f);
         titleRt.pivot = new Vector2(0.5f, 1f);
         titleRt.anchoredPosition = new Vector2(0f, -28f);
-        titleRt.sizeDelta = new Vector2(360f, 48f);
+        titleRt.sizeDelta = new Vector2(0f, 48f);
 
-        var continueBtn = CreateButton(panel.transform, "Continue", "CONTINUAR", new Vector2(0f, 46f), new Vector2(280f, 52f));
+        var continueBtn = CreateButton(panel.transform, "Continue", "CONTINUAR", new Vector2(0f, 65f), new Vector2(280f, 52f));
         continueBtn.onClick.AddListener(Resume);
 
-        var quitBtn = CreateButton(panel.transform, "Quit", "SALIR DEL JUEGO", new Vector2(0f, -22f), new Vector2(280f, 52f));
-        quitBtn.onClick.AddListener(QuitGame);
+        optionsButton = CreateButton(panel.transform, "Options", "OPCIONES", new Vector2(0f, 0f), new Vector2(280f, 52f));
+        optionsButton.onClick.AddListener(OpenOptions);
 
-        var helpBtn = CreateButton(panel.transform, "Help", "AYUDA", new Vector2(0f, -90f), new Vector2(280f, 52f));
+        var helpBtn = CreateButton(panel.transform, "Help", "AYUDA", new Vector2(0f, -65f), new Vector2(280f, 52f));
         helpBtn.onClick.AddListener(ShowHelp);
+
+        var quitBtn = CreateButton(panel.transform, "Quit", "SALIR DEL JUEGO", new Vector2(0f, -130f), new Vector2(280f, 52f));
+        quitBtn.onClick.AddListener(QuitGame);
 
         guide = ControlsGuide.Ensure(canvasGo.transform);
 
         root.SetActive(false);
+    }
+
+    void OpenOptions()
+    {
+        if (settings == null)
+            settings = MainMenuOptions.Create(root.transform, CloseOptions);
+        panel.SetActive(false);
+        settings.Show();
+    }
+
+    void CloseOptions()
+    {
+        settings.Hide();
+        panel.SetActive(true);
+        if (IsOpen && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(optionsButton.gameObject);
     }
 
     void ShowHelp()

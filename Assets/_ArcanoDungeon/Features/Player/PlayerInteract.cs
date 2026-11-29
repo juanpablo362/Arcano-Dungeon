@@ -19,20 +19,6 @@ namespace ArcanoDungeon.Features.Player
                 input = GetComponent<PlayerInputReader>() ?? GetComponentInParent<PlayerInputReader>();
         }
 
-        void OnEnable()
-        {
-            if (input == null)
-                input = GetComponent<PlayerInputReader>() ?? GetComponentInParent<PlayerInputReader>();
-            if (input != null)
-                input.OnInteract += TryInteract;
-        }
-
-        void OnDisable()
-        {
-            if (input != null)
-                input.OnInteract -= TryInteract;
-        }
-
         void Update()
         {
             bool pressed = (input != null && input.InteractPressed)

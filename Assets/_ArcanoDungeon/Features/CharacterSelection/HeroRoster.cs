@@ -15,6 +15,8 @@ public sealed class HeroProfile
     public string Name;
     public string Title;
     public string Summary;
+    public string Controls;
+    public string Description => $"{Summary}\n\n{Controls}\n<b>Mayús</b> · Dash    <b>Alt</b> · Correr\n<b>Espacio</b> · Saltar";
     public string Ability;
     public string[] Abilities;
     public string PrefabPath;
@@ -37,7 +39,8 @@ public static class HeroRoster
             Id = HeroId.Mage,
             Name = "Magus",
             Title = "Mago",
-            Summary = "Maestro de las artes arcanas. Lanza bolas de fuego y controla el campo desde la distancia.",
+            Summary = "Ataca a distancia con magia de fuego.",
+            Controls = "<b>Clic izq.</b> · Combo de bastón.\n<b>Clic der.</b> · Lanza una bola de fuego.\n<b>E</b> · Dispara tres bolas en abanico.",
             Ability = "Bola de fuego",
             Abilities = new[] { "staff", "spark", "ward", "shadow" },
             PrefabPath = "Assets/WizardPolyArt/Prefabs/PolyArtWizardStandardMat.prefab",
@@ -55,7 +58,8 @@ public static class HeroRoster
             Id = HeroId.Knight,
             Name = "Aldric",
             Title = "Caballero",
-            Summary = "Guerrero de primera línea. Domina espada y escudo para proteger al grupo cuerpo a cuerpo.",
+            Summary = "Combate con espada y escudo.",
+            Controls = "<b>Clic izq.</b> · Combo de espada de largo alcance.\n<b>Clic der.</b> · Bloqueo frontal de 180°.\n<b>E</b> · Golpe de escudo en área.",
             Ability = "Golpe de escudo",
             Abilities = new[] { "shield", "swords", "ward", "spark" },
             PrefabPath = "Assets/RPG Tiny Hero Duo/Prefab/MaleCharacterPolyart.prefab",
@@ -73,7 +77,8 @@ public static class HeroRoster
             Id = HeroId.Misaki,
             Name = "Misaki",
             Title = "Duelista",
-            Summary = "Ágil y letal. Combina movilidad con cortes precisos para abrir brechas en la defensa enemiga.",
+            Summary = "Duelista veloz de cortes precisos.",
+            Controls = "<b>Clic izq.</b> · Combo de cortes.\n<b>Clic der.</b> · Bloqueo frontal.\n<b>E</b> · Filo doble: tres cortes rápidos.",
             Ability = "Filo doble",
             Abilities = new[] { "swords", "spark", "shadow", "ward" },
             PrefabPath = "Assets/Haons SD series Pack/Prefab/CharacterSet/prf_Set Costume03 Misaki.prefab",
@@ -91,7 +96,8 @@ public static class HeroRoster
             Id = HeroId.Yuko,
             Name = "Yuko",
             Title = "Exploradora",
-            Summary = "Rápida y astuta. Domina el terreno del dungeon y golpea desde ángulos inesperados.",
+            Summary = "Exploradora de gran movilidad.",
+            Controls = "<b>Clic izq.</b> · Combo de cortes.\n<b>Clic der.</b> · Bloqueo frontal.\n<b>E</b> · Corte amplio frente a ti.",
             Ability = "Paso sombra",
             Abilities = new[] { "shadow", "spark", "swords", "ward" },
             PrefabPath = "Assets/Haons SD series Pack/Prefab/CharacterSet/prf_Set Costume02 Yuko.prefab",
@@ -109,7 +115,8 @@ public static class HeroRoster
             Id = HeroId.Assassin,
             Name = "Asesina",
             Title = "Asesina",
-            Summary = "Lanza cuchillos envenenados y se cubre de sombras durante el sigilo para evitar la detección y los ataques enemigos. Encadena cortes con sus dos dagas.",
+            Summary = "Ataca con dagas y se oculta.",
+            Controls = "<b>Clic izq.</b> · Combo de dagas.\n<b>Clic der.</b> · Cuchillo envenenado.\n<b>E</b> · Filo doble: tres cortes rápidos.\n<b>C o Ctrl</b> · Agáchate para ocultarte.",
             Ability = "Filo doble",
             Abilities = new[] { "swords", "shadow", "spark", "ward" },
             PrefabPath = "Assets/_ArcanoDungeon/Prefabs/AssassinPreview.prefab",

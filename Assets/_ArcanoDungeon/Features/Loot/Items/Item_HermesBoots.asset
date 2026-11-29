@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: hermes_boots
   displayName: Botas de Hermes
-  description: +20% velocidad y -0.4s dash.
+  description: "+20% de velocidad. El dash se recarga 0,4 s antes."
   type: 0
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: powder_bomb
   displayName: "Bomba de P\xF3lvora"
-  description: +1 carga de bomba (Q).
+  description: "A\u00f1ade 1 bomba. Pulsa Q para lanzarla."
   type: 2
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

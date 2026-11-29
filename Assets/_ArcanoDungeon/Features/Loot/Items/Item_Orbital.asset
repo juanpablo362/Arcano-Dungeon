@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: orbital
   displayName: Orbe Orbital
-  description: "Esfera orbital que da\xF1a y bloquea."
+  description: "Un orbe gira a tu alrededor, da\u00f1a y bloquea proyectiles."
   type: 0
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

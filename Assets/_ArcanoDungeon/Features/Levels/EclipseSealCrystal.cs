@@ -14,7 +14,6 @@ namespace ArcanoDungeon.Features.Levels
         [SerializeField] Material shardMaterial;
 
         int remainingHealth;
-        BoxCollider hitbox;
         RectTransform healthBar;
         Image healthFill;
 
@@ -26,7 +25,6 @@ namespace ArcanoDungeon.Features.Levels
         void Awake()
         {
             remainingHealth = health;
-            hitbox = GetComponent<BoxCollider>();
             CreateHealthBar();
             UpdateVulnerability();
         }
@@ -39,7 +37,6 @@ namespace ArcanoDungeon.Features.Levels
 
         void UpdateVulnerability()
         {
-            hitbox.enabled = CanTakeDamage;
             healthFill.color = CanTakeDamage ? new Color(0.77f, 0.36f, 1f) : new Color(0.48f, 0.43f, 0.58f);
         }
 

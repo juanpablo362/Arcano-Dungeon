@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: summoner_grimoire
   displayName: Grimorio Invocador
-  description: "Invoca 2 esp\xEDritus aliados."
+  description: "Invoca 2 esp\u00edritus aliados."
   type: 1
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

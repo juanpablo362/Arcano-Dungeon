@@ -32,6 +32,16 @@ public class PlayerController : CharacterBase
 
     public bool isBlocking { get; private set; }
 
+    public bool CanBlockAttackFrom(Vector3 attackerPosition)
+    {
+        if (!isBlocking)
+            return false;
+
+        Vector3 toAttacker = attackerPosition - transform.position;
+        toAttacker.y = 0f;
+        return Vector3.Dot(transform.forward, toAttacker) >= 0f;
+    }
+
     /// <summary>True mientras se realiza un ataque a distancia.</summary>
     public bool IsChannelingRanged => Time.time < rangedChannelUntil || (assassin != null && assassin.IsThrowing);
     AssassinAbilities assassin;

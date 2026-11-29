@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: multishot_lens
   displayName: "Lente de Dispersi\xF3n"
-  description: Multidisparo y +25% ancho melee.
+  description: "A\u00f1ade multidisparo y ampl\u00eda un 25% el arco cuerpo a cuerpo."
   type: 0
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

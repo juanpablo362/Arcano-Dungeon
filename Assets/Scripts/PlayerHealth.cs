@@ -127,12 +127,63 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             yield return null;
         }
         transform.rotation = fallen;
-        yield return new WaitForSecondsRealtime(0.8f);
+        const float deathSequenceDuration = 6f;
+        yield return ShowDeathScreen(deathSequenceDuration - fallDuration);
 
         GameSession.ResetRun();
         Time.timeScale = 1f;
         CameraFollow.SetCursorLocked(false);
         SceneManager.LoadScene("MainMenu");
+    }
+
+    IEnumerator ShowDeathScreen(float duration)
+    {
+        const float fadeOutDuration = 0.45f;
+        var screen = new GameObject("DeathScreen", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+        SceneManager.MoveGameObjectToScene(screen, gameObject.scene);
+        var canvas = screen.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 1000;
+        var scaler = screen.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        var veil = new GameObject("Darkness", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        var veilRect = veil.rectTransform;
+        veilRect.SetParent(screen.transform, false);
+        veilRect.anchorMin = Vector2.zero;
+        veilRect.anchorMax = Vector2.one;
+        veilRect.offsetMin = veilRect.offsetMax = Vector2.zero;
+
+        var title = new GameObject("DeathMessage", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+        var titleRect = title.rectTransform;
+        titleRect.SetParent(screen.transform, false);
+        titleRect.anchorMin = new Vector2(0.04f, 0.5f);
+        titleRect.anchorMax = new Vector2(0.96f, 0.5f);
+        titleRect.sizeDelta = new Vector2(0f, 160f);
+        title.text = "HAS MUERTO";
+        title.font = Resources.Load<Font>("Cinzel-Regular") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        title.fontSize = 86;
+        title.resizeTextForBestFit = true;
+        title.resizeTextMinSize = 24;
+        title.resizeTextMaxSize = 86;
+        title.alignment = TextAnchor.MiddleCenter;
+        title.raycastTarget = false;
+
+        var ember = new Color(0.88f, 0.27f, 0.22f);
+        float start = Time.unscaledTime;
+        while (Time.unscaledTime - start < duration)
+        {
+            float elapsed = Time.unscaledTime - start;
+            veil.color = new Color(0f, 0f, 0f, Mathf.SmoothStep(0f, 1f, elapsed / duration));
+            ember.a = Mathf.SmoothStep(0f, 1f, elapsed / 0.38f)
+                * (1f - Mathf.SmoothStep(0f, 1f, (elapsed - (duration - fadeOutDuration)) / fadeOutDuration));
+            title.color = ember;
+            yield return null;
+        }
+        veil.color = Color.black;
+        title.color = Color.clear;
     }
 
     public void RestoreCurrentHealth(int value)

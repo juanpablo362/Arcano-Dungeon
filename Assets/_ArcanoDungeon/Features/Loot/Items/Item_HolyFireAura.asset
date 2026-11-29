@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: holy_fire_aura
   displayName: Aura de Fuego Sagrado
-  description: "Da\xF1o peri\xF3dico en radio 3m."
+  description: "Inflige da\u00f1o peri\u00f3dico a enemigos en un radio de 3 m."
   type: 0
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

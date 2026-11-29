@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: earthquake_gauntlets
   displayName: Guanteletes del Terremoto
-  description: Onda expansiva con knockback.
+  description: "Crea una onda que da\u00f1a y empuja a los enemigos."
   type: 1
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

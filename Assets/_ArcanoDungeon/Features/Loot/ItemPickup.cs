@@ -100,7 +100,7 @@ namespace ArcanoDungeon.Features.Loot
 
             float distance = Vector3.Distance(transform.position, cachedPlayer.position);
             if (distance < interactRange)
-                InteractionPromptUI.RequestPrompt(GetPrompt(), distance);
+                InteractionPromptUI.RequestPrompt(GetPrompt(), distance, item != null ? item.description : null);
         }
 
         void FinishLaunch()

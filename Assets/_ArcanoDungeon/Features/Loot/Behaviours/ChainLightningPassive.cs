@@ -8,6 +8,9 @@ namespace ArcanoDungeon.Features.Loot.Behaviours
     /// </summary>
     public class ChainLightningPassive : MonoBehaviour
     {
+        const float EffectScale = 0.5f;
+        const float EffectOpacity = 0.6f;
+
         int everyHits = 4;
         int maxJumps = 2;
         float radius = 4.5f;
@@ -82,8 +85,8 @@ namespace ArcanoDungeon.Features.Loot.Behaviours
                 jumps++;
                 Vector3 target = enemy.transform.position + Vector3.up * 1f;
                 SpawnBoltFx(origin, target);
-                LootVfxLibrary.SpawnFirst(target, Quaternion.identity, null, 0.55f, 1.5f,
-                    LootVfxLibrary.ElectroHit, LootVfxLibrary.Lightning2);
+                FadeParticles(LootVfxLibrary.SpawnFirst(target, Quaternion.identity, null, 0.55f * EffectScale, 1.5f,
+                    LootVfxLibrary.ElectroHit, LootVfxLibrary.Lightning2));
             }
 
             SpawnFlash(origin);
@@ -91,17 +94,69 @@ namespace ArcanoDungeon.Features.Loot.Behaviours
 
         static void SpawnFlash(Vector3 pos)
         {
-            var fx = LootVfxLibrary.SpawnFirst(pos, Quaternion.identity, null, 0.65f, 1.8f,
+            var fx = LootVfxLibrary.SpawnFirst(pos, Quaternion.identity, null, 0.65f * EffectScale, 1.8f,
                 LootVfxLibrary.Lightning1, LootVfxLibrary.ElectroHit, LootVfxLibrary.LightningAura);
             if (fx != null)
+            {
+                FadeParticles(fx);
                 return;
+            }
 
             var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             go.name = "ChainFlash";
             Object.Destroy(go.GetComponent<Collider>());
             go.transform.position = pos;
-            go.transform.localScale = Vector3.one * 0.28f;
+            go.transform.localScale = Vector3.one * (0.28f * EffectScale);
+            SetBoltMaterial(go.GetComponent<Renderer>(), 0.15f, new Color(0.6f, 0.9f, 1f, EffectOpacity));
             Object.Destroy(go, 0.15f);
+        }
+
+        static void FadeParticles(GameObject fx)
+        {
+            if (fx == null)
+                return;
+
+            foreach (var particleSystem in fx.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = particleSystem.main;
+                var color = main.startColor;
+                color.colorMin = Fade(color.colorMin);
+                color.colorMax = Fade(color.colorMax);
+                if (color.gradientMin != null)
+                    color.gradientMin = FadeGradient(color.gradientMin);
+                if (color.gradientMax != null)
+                    color.gradientMax = FadeGradient(color.gradientMax);
+                main.startColor = color;
+            }
+
+            foreach (var light in fx.GetComponentsInChildren<Light>(true))
+                light.intensity *= EffectOpacity;
+        }
+
+        static Color Fade(Color color)
+        {
+            color.a *= EffectOpacity;
+            return color;
+        }
+
+        static Gradient FadeGradient(Gradient source)
+        {
+            var alphaKeys = source.alphaKeys;
+            for (int i = 0; i < alphaKeys.Length; i++)
+                alphaKeys[i].alpha *= EffectOpacity;
+            var gradient = new Gradient { mode = source.mode, colorSpace = source.colorSpace };
+            gradient.SetKeys(source.colorKeys, alphaKeys);
+            return gradient;
+        }
+
+        static void SetBoltMaterial(Renderer renderer, float lifetime, Color color)
+        {
+            var shader = Shader.Find("Sprites/Default") ?? Shader.Find("Universal Render Pipeline/Unlit");
+            if (shader == null)
+                return;
+            var material = new Material(shader) { color = color };
+            renderer.sharedMaterial = material;
+            Object.Destroy(material, lifetime);
         }
 
         static void SpawnBoltFx(Vector3 from, Vector3 to)
@@ -111,11 +166,11 @@ namespace ArcanoDungeon.Features.Loot.Behaviours
             lr.positionCount = 2;
             lr.SetPosition(0, from);
             lr.SetPosition(1, to);
-            lr.startWidth = 0.07f;
-            lr.endWidth = 0.02f;
-            lr.material = new Material(Shader.Find("Sprites/Default") ?? Shader.Find("Universal Render Pipeline/Unlit"));
-            lr.startColor = new Color(0.6f, 0.9f, 1f, 1f);
-            lr.endColor = new Color(0.4f, 0.7f, 1f, 0.2f);
+            lr.startWidth = 0.07f * EffectScale;
+            lr.endWidth = 0.02f * EffectScale;
+            SetBoltMaterial(lr, 0.2f, Color.white);
+            lr.startColor = Fade(new Color(0.6f, 0.9f, 1f, 1f));
+            lr.endColor = Fade(new Color(0.4f, 0.7f, 1f, 0.2f));
             Object.Destroy(go, 0.2f);
         }
     }

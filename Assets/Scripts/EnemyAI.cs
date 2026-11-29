@@ -257,7 +257,7 @@ public class EnemyAI : MonoBehaviour
         if (toPlayer.sqrMagnitude < 0.001f)
             toPlayer = toPlayerFallback;
 
-        if (playerController != null && playerController.isBlocking)
+        if (playerController != null && playerController.CanBlockAttackFrom(transform.position))
         {
             Vector3 pushDir = -toPlayer.normalized;
             if (pushDir.sqrMagnitude < 0.001f)

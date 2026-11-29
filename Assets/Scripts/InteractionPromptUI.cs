@@ -43,7 +43,7 @@ public class InteractionPromptUI : MonoBehaviour
             CreateRuntime();
     }
 
-    public static void RequestPrompt(string message, float distance)
+    public static void RequestPrompt(string message, float distance, string description = null)
     {
         if (Instance == null)
         {
@@ -54,16 +54,18 @@ public class InteractionPromptUI : MonoBehaviour
 
         if (Instance != null)
         {
-            Instance.RegisterRequest(message, distance);
+            Instance.RegisterRequest(message, distance, description);
         }
     }
 
-    private void RegisterRequest(string message, float distance)
+    private void RegisterRequest(string message, float distance, string description)
     {
         if (distance < bestDistance)
         {
             bestDistance = distance;
-            pendingMessage = message;
+            pendingMessage = string.IsNullOrWhiteSpace(description)
+                ? message
+                : $"{message}\n<size=65%>{description}</size>";
         }
     }
 

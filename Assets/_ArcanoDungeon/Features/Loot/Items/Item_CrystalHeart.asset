@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcanoDungeon.Features.Loot.ItemData
   id: crystal_heart
   displayName: "Coraz\xF3n de Cristal"
-  description: "+30 escudo m\xE1x y regen 1s antes."
+  description: "+30 de escudo m\u00e1ximo. Se regenera 1 s antes."
   type: 0
   icon: {fileID: 0}
   worldPrefab: {fileID: 0}

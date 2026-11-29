@@ -256,7 +256,7 @@ public static class SetupMeleeComboCombat
             vfxSo.ApplyModifiedPropertiesWithoutUndo();
             melee.EditorAssignRefs(
                 anim, weaponBase, weaponTip, vfx,
-                MeleeWeaponController.AttackStyle.SwordArc, 1.7f, impact);
+                MeleeWeaponController.AttackStyle.SwordArc, 1.7f, impact, 3f);
 
             PrefabUtility.SaveAsPrefabAsset(root, path);
             Debug.Log("[SetupMeleeComboCombat] Knight prefab OK");

@@ -171,7 +171,7 @@ public class CharacterSelectPresenter : MonoBehaviour
 
         if (description != null)
         {
-            description.text = profile.Summary;
+            description.text = profile.Description;
             description.color = PanelInk;
         }
 
